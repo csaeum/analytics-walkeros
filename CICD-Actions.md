@@ -2,20 +2,34 @@
 # CI/CD
 
 Die Pipeline `.forgejo/workflows/ci.yml` läuft bei jedem Push, bei Pull Requests auf `main` und bei
-Tags `v*` auf dem eigenen Forgejo-Runner. Sie nutzt keine externen Actions. Es gibt keinen
-Codeberg-Mirror-Job wie in älteren Stacks; das Spiegeln nach GitHub übernimmt der Push-Mirror von
-Forgejo.
+Release-Tags `vJJJJ-MM-X` auf dem eigenen Forgejo-Runner. Sie nutzt keine externen Actions. Das
+Spiegeln nach GitHub übernimmt der Push-Mirror von Forgejo.
 
 | Job | Prüfung |
 |---|---|
 | `lint` | `yamllint`, verbotene Compose-Optionen, gleiche Version in `.env` und `flow.json` |
 | `sicherheit` | Gitleaks (komplette Historie), Trivy (Fehlkonfiguration), Semgrep |
 | `docker` | `docker compose config`, Build beider Images, Rauchtests, Trivy (Schwachstellen in beiden Images) |
+| `release` | nur bei einem Tag `vJJJJ-MM-X` und erst nach grünen Jobs: Deploy-ZIP und Forgejo-Release mit Änderungsliste |
 
 Der Rauchtest des Collectors prüft `/ready`, ein Event an `/collect` und dass der Container nicht als
 root läuft. Der Rauchtest von `walker.js` prüft, dass der Platzhalter durch den aufgerufenen Host ersetzt
 wird, dass sonst keine Datei ausgeliefert wird und dass der Container nicht als root läuft. Die
 Traefik-Regeln prüft die Pipeline nicht.
+
+## Releases
+
+Ein Tag `vJJJJ-MM-X` (Jahr, Monat, laufende Nummer im Monat) löst den Job `release` aus. Er baut ein
+Deploy-ZIP (`docker-compose.yml`, `.env`, `Dockerfile`, `flow.json`, `web/`, `docs/`, `README.md`,
+`Projekt.md`, `LICENSE`) und legt ein Forgejo-Release an. Die Release-Notes erzeugt
+`.forgejo/scripts/release-notes.sh` aus den Conventional-Commits seit dem vorigen Release-Tag.
+
+```bash
+git fetch --tags
+git tag --list "v$(date +%Y-%m)-*" --sort=-version:refname
+git tag -a v2026-12-7 -m "Release v2026-12-7"
+git push origin v2026-12-7
+```
 
 ## Regeln
 

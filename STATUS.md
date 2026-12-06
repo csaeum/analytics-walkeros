@@ -3,9 +3,10 @@
 
 ## Aktueller Stand — 2026-12-06
 
-**Aktive Issues:** #36 (GA4, erst im Live-Betrieb), #24 (Matomo-Site je Website: umgesetzt, bleibt offen bis der Produktionsserver läuft und die Shop-Bundles bei mehreren Shops `source.url` senden).
+**Aktive Issues:** #2 (GA4, erst im Live-Betrieb), #1 (Matomo-Site je Website: umgesetzt, bleibt offen bis der Produktionsserver läuft und die Shop-Bundles bei mehreren Shops `source.url` senden).
+**Issue-Nummern:** Seit dem Umzug auf das neue Forgejo am 2026-12-06 neu vergeben (alt #24 ist jetzt #1, alt #36 ist #2). Die alten Nummern geschlossener Issues stehen in `docs/changelog.md`.
 **Erledigt 2026-12-06:** Mappings aller Events auf Matomo, Query-Allowlist für `url`/`urlref` (#28), `user data` → `uid` (#34), Bestell-`id` als Text ohne führende Nullen für Browser und Server (#26, Transformer `purchaseAuth`), Matomo-Site je Website über `MATOMO_SITES`/`MATOMO_IDSITE` (#24), doppeltes `session start` nicht reproduzierbar (#27).
-**Nächster Schritt:** Produktion: In der `.env.local` `MATOMO_ORIGIN` und `MATOMO_IDSITE` (oder `MATOMO_SITES`) setzen, es gibt keinen Standardwert mehr. GA4-Ziel mit allen E-Commerce-Events im Live-Betrieb (#36). Meta und Pinterest gegen die Dublettenerkennung mit einer echten Bestellung prüfen (siehe Sylius-Bundle #19).
+**Nächster Schritt:** Produktion: In der `.env.local` `MATOMO_ORIGIN` und `MATOMO_IDSITE` (oder `MATOMO_SITES`) setzen, es gibt keinen Standardwert mehr. GA4-Ziel mit allen E-Commerce-Events im Live-Betrieb (#2). Meta und Pinterest gegen die Dublettenerkennung mit einer echten Bestellung prüfen (siehe Sylius-Bundle #19).
 
 **Blocker / Offene Fragen:**
 - Die Zahlenwerte der Bewährungskriterien in `Projekt.md` sind noch nicht bestätigt.
