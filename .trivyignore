@@ -1,0 +1,28 @@
+# Trivy-Ausnahmen fuer den Image-Scan in der CI (Job `docker`). Jede Ausnahme hat eine Begruendung und ein Ablaufdatum.
+#
+# node-tar in /app/node_modules (Basis-Image walkeros/flow, Abhaengigkeit von @walkeros/runner, Version 7.5.x):
+# Die Luecken betreffen das Entpacken von Archiven. Der Runner ruft tar nur auf, wenn BUNDLE ein .tar.gz oder .tgz ist.
+# Dieser Stack startet ein fertiges .mjs-Bundle (`walkeros bundle flow.json`, siehe Dockerfile), der Pfad wird nie erreicht,
+# und das Image nimmt keine Archive von aussen an. Eine Aktualisierung ist im Basis-Image nicht moeglich (kein npm, und
+# tar 8 liegt ausserhalb des Bereichs ^7.4.0 des Runners). Zurueckgenommen wird die Ausnahme, sobald walkeros/flow ein
+# tar >= 8.0.2 mitbringt; das Ablaufdatum erzwingt die erneute Pruefung (geprueft mit walkeros/flow 4.9.0 und 4.10.0).
+CVE-2026-140229 exp:2027-02-28
+CVE-2026-140230 exp:2027-02-28
+CVE-2026-140231 exp:2027-02-28
+CVE-2026-140234 exp:2027-02-28
+CVE-2026-140235 exp:2027-02-28
+CVE-2026-140236 exp:2027-02-28
+CVE-2026-140238 exp:2027-02-28
+CVE-2026-140239 exp:2027-02-28
+CVE-2026-140240 exp:2027-02-28
+CVE-2026-140241 exp:2027-02-28
+CVE-2026-140242 exp:2027-02-28
+CVE-2026-140244 exp:2027-02-28
+CVE-2026-140245 exp:2027-02-28
+CVE-2026-140246 exp:2027-02-28
+CVE-2026-140247 exp:2027-02-28
+CVE-2026-140248 exp:2027-02-28
+CVE-2026-140249 exp:2027-02-28
+CVE-2026-140250 exp:2027-02-28
+CVE-2026-140251 exp:2027-02-28
+CVE-2026-140252 exp:2027-02-28
