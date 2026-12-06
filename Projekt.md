@@ -121,7 +121,7 @@ Sulu mit Sylius-Headless und Shopware). Das Browser-`order complete` bleibt verw
   andere (`orderId`, `hash`, `em`, `deepLinkCode`, …) und das Fragment entfällt. Eine Allowlist, damit ein neuer
   Parameter nie ungeprüft nach Matomo gelangt. Meta und Pinterest lesen ihre Klick-Kennungen weiter aus der Adresse.
 - **Die Bestell-`id` ist vor dem Mapping immer Text ohne führende Nullen (#26).** `walker.js` macht aus reinen Ziffern eine Zahl (`10000`), der Serverweg `/purchase` verlangt Text (`"10000"`). Der Quell-Transformer `purchaseAuth` läuft für beide Wege und setzt bei Events `order *` die `id` auf Text, bei reinen Ziffern ohne führende Nullen (`"010001"` und `10001` werden zu `"10001"`). So tragen Browser- und Server-Event dieselbe `id` für Dublettenerkennung bei Meta (`event_id`), Pinterest (`order_id`) und Matomo. Nummern mit Buchstaben (z. B. `SO-000000034`) bleiben unverändert. Preis: Bei reinen Ziffern steht in den Zielen die Nummer ohne führende Nullen.
-- **Matomo-Site je Website (#24).** Der Transformer `requestContext` ordnet den `Origin` der Anfrage einer Site-ID zu: `MATOMO_SITES`
+- **Matomo-Site je Website (#1).** Der Transformer `requestContext` ordnet den `Origin` der Anfrage einer Site-ID zu: `MATOMO_SITES`
   (`origin=idsite`, kommagetrennt), sonst `MATOMO_IDSITE`; `MATOMO_ORIGIN` bleibt die Liste weiterer erlaubter Websites mit der
   Standard-Site. Der Mapping-Wert `idsite` kommt aus `custom.matomoSite`, in `flow.json` steht keine feste Zahl mehr. Ohne auflösbare
   Site geht nichts an Matomo, es gibt keinen Standardwert und keine echte Domain als Standard in `docker-compose.yml`. Ein Matomo, ein

@@ -90,7 +90,7 @@ Die Produktion läuft immer auf dem Stand von `main`.
 1. Repo auf dem Server klonen. Es ist öffentlich und braucht keinen Zugang:
    ```bash
    cd <stack-verzeichnis>
-   git clone https://git.web-seo-consulting.eu/Docker-Stacks/analytics-walkeros.git
+   git clone https://github.com/csaeum/analytics-walkeros.git
    cd analytics-walkeros
    ```
 2. Datei `.env.local` anlegen. Sie liegt nicht im Git und überschreibt die Platzhalter aus `.env`:
@@ -135,7 +135,7 @@ zwei Instanzen hinter einem Traefik v3.6 getestet.
 1. DNS-Eintrag `collect-dev.deine-domain.de` auf den Server legen.
 2. Eigenes Verzeichnis anlegen:
    ```bash
-   git clone https://git.web-seo-consulting.eu/Docker-Stacks/analytics-walkeros.git analytics-walkeros-dev
+   git clone https://github.com/csaeum/analytics-walkeros.git analytics-walkeros-dev
    cd analytics-walkeros-dev
    ```
 3. Datei `.env.dev.local` anlegen. Sie liegt nicht im Git und überschreibt nur diese Werte:
