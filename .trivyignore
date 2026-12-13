@@ -5,7 +5,7 @@
 # Dieser Stack startet ein fertiges .mjs-Bundle (`walkeros bundle flow.json`, siehe Dockerfile), der Pfad wird nie erreicht,
 # und das Image nimmt keine Archive von aussen an. Eine Aktualisierung ist im Basis-Image nicht moeglich (kein npm, und
 # tar 8 liegt ausserhalb des Bereichs ^7.4.0 des Runners). Zurueckgenommen wird die Ausnahme, sobald walkeros/flow ein
-# tar >= 8.0.2 mitbringt; das Ablaufdatum erzwingt die erneute Pruefung (geprueft mit walkeros/flow 4.9.0 und 4.10.0).
+# tar >= 8.0.2 mitbringt; das Ablaufdatum erzwingt die erneute Pruefung (geprueft mit walkeros/flow 4.9.0, 4.10.0 und 4.10.1).
 CVE-2026-140229 exp:2027-02-28
 CVE-2026-140230 exp:2027-02-28
 CVE-2026-140231 exp:2027-02-28
@@ -26,3 +26,7 @@ CVE-2026-140249 exp:2027-02-28
 CVE-2026-140250 exp:2027-02-28
 CVE-2026-140251 exp:2027-02-28
 CVE-2026-140252 exp:2027-02-28
+# Mit walkeros/flow 4.10.1 (tar 7.5.24) neu gemeldet, gleiche Art und gleiche Begruendung: DoS durch ein praepariertes Archiv
+# beim asynchronen Entpacken (tar.extract), ueber sehr tiefe link-Ziele. Erreichbar nur, wenn der Runner ein Archiv entpackt.
+CVE-2026-140118 exp:2027-02-28
+CVE-2026-140119 exp:2027-02-28
