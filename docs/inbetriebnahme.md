@@ -56,7 +56,7 @@ curl -i https://collect.example.com/purchase
 
 - [ ] Testbestellung nur mit **Analyse-Einwilligung**: Der Kauf erscheint unter Ecommerce → Bestellungen mit Bestell-ID,
       Umsatz, Steuer, Versand und Produkten. Meta und Pinterest bekommen dabei nichts.
-- [ ] Besucher-ID entspricht der aus dem Browser (gleiche Geräte-Kennung).
+- [ ] Besucher-ID entspricht der aus dem Browser (gleiche Geräte-Kennung). Der Stack sendet sie als `cid` (Matomo ohne Cookies liest `_id` nicht), siehe `docs/geraete-kennung.md`.
 - [ ] Aufrufe ohne User-Agent verwirft Matomo. Fehlt der Kauf in Matomo, zuerst prüfen, ob der Shop `userAgent` mitsendet.
 
 ## 5. Ende zu Ende

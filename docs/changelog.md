@@ -24,4 +24,5 @@ in Doku und Commit-Nachrichten verständlich bleiben. Die zwei damals offenen Is
 
 | Nr. | Titel | Stand | Ergebnis |
 |---|---|---|---|
-| #5 | Matomo: Rabatt der Bestellung als `ec_dt` übergeben | 2026-12-13 umgesetzt, Live-Test offen | `flow.json`: `order complete` schreibt `data.discount` als `ec_dt` in die Matomo-Bestellung, Doku in `docs/capi.md`. Das Shopware-Plugin sendet `discount` ab dem Fix für „order complete sofort beim Bestellabschluss“ (Plugin #10). Das Issue bleibt offen, bis eine Bestellung mit Gutschein den Rabatt in Matomo zeigt. |
+| #5 | Matomo: Rabatt der Bestellung als `ec_dt` übergeben | 2026-12-13 geschlossen, live bestätigt (B-111859, Rabatt 15) | `flow.json`: `order complete` schreibt `data.discount` als `ec_dt` in die Matomo-Bestellung, Doku in `docs/capi.md`. Das Shopware-Plugin sendet `discount` ab dem Fix für „order complete sofort beim Bestellabschluss“ (Plugin #10). Das Issue bleibt offen, bis eine Bestellung mit Gutschein den Rabatt in Matomo zeigt. |
+| #8 | Matomo: Besucher-ID über `cid` statt `_id` (Matomo läuft ohne Cookies) | 2026-12-13 | `flow.json`: das Matomo-Ziel sendet die aus `user.device` berechnete ID zusätzlich als `cid`. Ursache war „Tracking ohne Cookies erzwingen“ in Matomo, das `_id` nicht liest. Live geprüft mit vier Bestellungen (Firefox/Chrome, normal/privat): Browser und Kauf im selben Besuch. |
