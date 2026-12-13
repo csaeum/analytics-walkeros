@@ -161,6 +161,7 @@
                       "ec_st": { "fn": "$code:(event) => { const d = event.data || {}; return typeof d.value === 'number' ? Math.round((d.value - (d.shipping || 0)) * 100) / 100 : undefined; }" },
                       "ec_tx": "data.tax",
                       "ec_sh": "data.shipping",
+                      "ec_dt": "data.discount",
                       "ec_items": {
                         "fn": "$code:(event) => (Array.isArray(event.nested) ? event.nested : []).filter((n) => n && n.entity === 'product').map((n) => [String((n.data || {}).id || ''), String((n.data || {}).name || ''), String((n.data || {}).category || ''), (n.data || {}).price, (n.data || {}).quantity || 1])"
                       }
