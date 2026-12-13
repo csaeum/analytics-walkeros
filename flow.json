@@ -96,6 +96,9 @@
                 "_id": {
                   "fn": "$code:(event) => { const d = event.user && event.user.device; return d ? d.split('').map((c) => (parseInt(c, 36) % 16).toString(16)).join('').padEnd(16, '0').slice(0, 16) : undefined; }"
                 },
+                "cid": {
+                  "fn": "$code:(event) => { const d = event.user && event.user.device; return d ? d.split('').map((c) => (parseInt(c, 36) % 16).toString(16)).join('').padEnd(16, '0').slice(0, 16) : undefined; }"
+                },
                 "cip": "user.ip",
                 "ua": "user.userAgent",
                 "lang": "user.language",
