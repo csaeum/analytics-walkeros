@@ -2,7 +2,7 @@
   "mcpServers": {
     "walkeros-flow": {
       "command": "npx",
-      "args": ["-y", "@walkeros/mcp@4.9.0"],
+      "args": ["-y", "@walkeros/mcp@4.10.1"],
       "env": {
         "WALKEROS_TELEMETRY_DISABLED": "1"
       }

@@ -6,12 +6,12 @@
         "platform": "server",
         "bundle": {
           "packages": {
-            "@walkeros/collector": { "version": "4.9.0" },
-            "@walkeros/server-source-express": { "version": "4.9.0" },
-            "@walkeros/destination-demo": { "version": "4.9.0" },
-            "@walkeros/server-destination-api": { "version": "4.9.0" },
-            "@walkeros/server-destination-meta": { "version": "4.9.0" },
-            "@walkeros/server-destination-pinterest": { "version": "4.9.0" }
+            "@walkeros/collector": { "version": "4.10.1" },
+            "@walkeros/server-source-express": { "version": "4.10.1" },
+            "@walkeros/destination-demo": { "version": "4.10.1" },
+            "@walkeros/server-destination-api": { "version": "4.10.1" },
+            "@walkeros/server-destination-meta": { "version": "4.10.1" },
+            "@walkeros/server-destination-pinterest": { "version": "4.10.1" }
           }
         }
       },

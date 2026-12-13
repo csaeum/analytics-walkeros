@@ -1,11 +1,12 @@
 <!-- STATUS.md - walkerOS - START -->
 # Status
 
-## Aktueller Stand — 2026-12-06
+## Aktueller Stand — 2026-12-13
 
 **Aktive Issues:** #2 (GA4, erst im Live-Betrieb), #1 (Matomo-Site je Website: umgesetzt, bleibt offen bis der Produktionsserver läuft und die Shop-Bundles bei mehreren Shops `source.url` senden).
 **Issue-Nummern:** Seit dem Umzug auf das neue Forgejo am 2026-12-06 neu vergeben (alt #24 ist jetzt #1, alt #36 ist #2). Die alten Nummern geschlossener Issues stehen in `docs/changelog.md`.
 **Erledigt 2026-12-06:** Mappings aller Events auf Matomo, Query-Allowlist für `url`/`urlref` (#28), `user data` → `uid` (#34), Bestell-`id` als Text ohne führende Nullen für Browser und Server (#26, Transformer `purchaseAuth`), Matomo-Site je Website über `MATOMO_SITES`/`MATOMO_IDSITE` (#24), doppeltes `session start` nicht reproduzierbar (#27).
+**Erledigt 2026-12-13:** Update auf walkerOS 4.10.1 (`.env`, `flow.json`, `web/flow.web.json`, `.mcp.json`). Beide Images bauen, der Rauchtest der CI läuft lokal durch. Die Änderungen von 4.10.x betreffen Standard-Ereignisnamen in Beispielen, Contracts und den GA4-Transformer-Defaults, den Usercentrics-Quelltext und `v3EventName`. Dieser Stack nutzt davon nichts, die Mappings verwenden eigene Namen.
 **Nächster Schritt:** Produktion: In der `.env.local` `MATOMO_ORIGIN` und `MATOMO_IDSITE` (oder `MATOMO_SITES`) setzen, es gibt keinen Standardwert mehr. GA4-Ziel mit allen E-Commerce-Events im Live-Betrieb (#2). Meta und Pinterest gegen die Dublettenerkennung mit einer echten Bestellung prüfen (siehe Sylius-Bundle #19).
 
 **Blocker / Offene Fragen:**
@@ -28,7 +29,7 @@
 - Das Demo-Ziel loggt nur `name`, `data.title` und `timestamp`. Ob Matomo eine Anfrage angenommen hat, steht nicht im Log, nur Fehler.
 - Das Image baut nichts: Neben `flow.mjs` müssen auch `package.json` und `node_modules/` mitgeliefert werden. Das erledigt der `Dockerfile`.
 - `@walkeros/collector` muss in `flow.json` gepinnt sein. Sonst holt der Bundler die neueste Version, und der Container stürzt beim Start ab, sobald sie nicht zu `@walkeros/core` passt (am 2026-11-04 mit 4.9.0 passiert). Die CI prüft den Pin.
-- `$code:`-Mappings im API-Ziel und `context.ingest` in `push` sind für 4.9.0 getestet. Nach Versions-Updates erneut prüfen.
+- `$code:`-Mappings im API-Ziel und `context.ingest` in `push` sind für 4.9.0 getestet. Mit 4.10.1 sind nur Build und Rauchtest geprüft, die Zustellung an Matomo, Meta und Pinterest steht noch aus (großer Test).
 - Seit 4.9.0 gewähren notwendige Cookies nicht mehr `functional`, und einige CMP-Kategorien wurden neu zugeordnet. Das beim Anbinden des Consent-Tools beachten.
 - `walker.js` enthält einen Tag-Mode-Loader, in den Schemas der genutzten Pakete steht keine Einstellung zum Abschalten. `?elbMoin` allein lädt nichts (im Browser getestet). Erst eine Nachricht von `https://app.walkeros.io` lädt ein Skript von `cdn.walkeros.io`, geprüft per Hash aus derselben Nachricht. Dagegen hilft nur eine CSP auf der Website, die den Host nicht erlaubt.
 - `$env.NAME` in einer Server-Flow-URL wird erst zur Laufzeit gelesen (getestet): Das Secret steht nicht im Bundle.
