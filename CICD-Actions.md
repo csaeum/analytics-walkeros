@@ -31,6 +31,17 @@ git tag -a v2026-12-7 -m "Release v2026-12-7"
 git push origin v2026-12-7
 ```
 
+### GitHub-Release (zweite Stufe)
+
+Der Push-Mirror überträgt Code und Tags, aber keine Releases. Deshalb legt der Workflow
+`.github/workflows/release-checks.yml` bei jedem Tag `vJJJJ-MM-X` auf GitHub zusätzlich das Release an:
+Der Job `release` packt mit `git archive` dasselbe ZIP wie Forgejo (`analytics-walkeros-<tag>.zip`, gleiche
+Dateien, nur versionierte Dateien, nie `.env.local`) und erzeugt die Notizen mit demselben Skript. Ein erneuter
+Lauf aktualisiert das Release, statt ein zweites anzulegen. Nur dieser Job hat Schreibrechte (`contents: write`).
+
+Für einen Tag, der vor diesem Job gesetzt wurde, einmal von Hand starten: GitHub → Actions → Release-Checks →
+*Run workflow* mit Eingabe `tag` (z. B. `v2026-12-8`).
+
 ## Regeln
 
 - Scanner-Versionen stehen fest im Workflow und sind beim Eintragen mindestens zwei Wochen alt.
