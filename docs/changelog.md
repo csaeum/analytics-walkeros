@@ -19,3 +19,9 @@ in Doku und Commit-Nachrichten verständlich bleiben. Die zwei damals offenen Is
 | #33 | MATOMO_ORIGIN als kommagetrennte Liste | 2026-12-06 | Umgesetzt (Liste im `requestContext`, Doku in `docs/lokal.md`). Die CORS-Einträge in `dev/nginx.local.conf` bleiben fest und sind ein Dev-Thema. |
 | #34 | Matomo: `user data` auf Matomo-User-ID (uid) abbilden | 2026-12-06 | Abgenommen: In Matomo steht die `user_id` als SHA-256-Hash, nicht als Klartext. |
 | #35 | Matomo: echte IP/Land statt Proxy-IP und Sprache bei Server-Kauf | 2026-12-06 | IP, Land und Sprache sind dokumentiert (`docs/lokal.md`) und in den Bundles umgesetzt. Lokal erscheint die Docker-Adresse, weil es keine öffentliche IP gibt. |
+
+## Seit dem Umzug (neue Nummern)
+
+| Nr. | Titel | Stand | Ergebnis |
+|---|---|---|---|
+| #5 | Matomo: Rabatt der Bestellung als `ec_dt` übergeben | 2026-12-13 umgesetzt, Live-Test offen | `flow.json`: `order complete` schreibt `data.discount` als `ec_dt` in die Matomo-Bestellung, Doku in `docs/capi.md`. Das Shopware-Plugin sendet `discount` ab dem Fix für „order complete sofort beim Bestellabschluss“ (Plugin #10). Das Issue bleibt offen, bis eine Bestellung mit Gutschein den Rabatt in Matomo zeigt. |
